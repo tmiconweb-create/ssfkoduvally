@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SSF Koduvally Division - Students Council 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bowlby+One+SC&family=Manjari:wght@400;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+  <style>
+    @font-face {
+      font-family: 'CooperBlackCustom';
+      src: local('Cooper Black'), local('CooperStd-Black'), local('Cooper-Black');
+      font-weight: 900;
+      font-style: normal;
+    }
+    body {
+      font-family: 'Poppins', 'Manjari', sans-serif;
+      background: #f0fdf4;
+    }
+    .ml-text {
+      font-family: 'Manjari', 'Poppins', sans-serif;
+    }
+    .cooper-ssf {
+      font-family: 'CooperBlackCustom', 'Cooper Black', 'Bowlby One SC', serif;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+    }
+    .badge-gradient {
+      background: linear-gradient(145deg, #064e3b 0%, #047857 45%, #10b981 100%);
+    }
+    .ticket-cut-left, .ticket-cut-right {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      background-color: #f0fdf4;
+      border-radius: 9999px;
+      top: 64%;
+      transform: translateY(-50%);
+      z-index: 10;
+    }
+    .ticket-cut-left { left: -12px; }
+    .ticket-cut-right { right: -12px; }
+  </style>
+</head>
+<body class="min-h-screen text-slate-800 flex flex-col">
+
+  <!-- Top Navigation -->
+  <header class="bg-emerald-900 text-white shadow-md sticky top-0 z-40">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="bg-white text-emerald-900 px-3 py-1 rounded-lg shadow-sm">
+          <span class="cooper-ssf text-xl tracking-wider">SSF</span>
+        </div>
+        <div>
+          <h1 class="text-sm sm:text-base font-bold leading-tight tracking-wide">KODUVALLY DIVISION</h1>
+          <p class="text-xs text-emerald-200 ml-text">സ്റ്റുഡന്റ്സ് കൗൺസിൽ 2026 • തലപ്പെരുമണ്ണ</p>
+        </div>
+      </div>
+
+      <nav class="flex items-center gap-2">
+        <button id="navRegisterBtn" type="button" onclick="switchView('register')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-emerald-600 text-white shadow transition">
+          Registration
+        </button>
+        <button id="navAdminBtn" type="button" onclick="switchView('admin')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-emerald-800 hover:bg-emerald-700 text-emerald-100 transition">
+          Admin / Scanner
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6">
+
+    <!-- ==================== VIEW 1: REGISTRATION & BADGE ==================== -->
+    <section id="registerView" class="space-y-6">
+
+      <!-- Program Banner Card -->
+      <div class="bg-white rounded-2xl shadow-sm border border-emerald-100 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="inline-block bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-1 rounded-full mb-1">
+            DELEGATE REGISTRATION
+          </span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-emerald-950 ml-text">
+            <span class="cooper-ssf text-emerald-800">SSF</span> കൊടുവള്ളി ഡിവിഷൻ സ്റ്റുഡന്റ്സ് കൗൺസിൽ
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">
+            📅 <strong>11 December 2026, Friday • 5:00 PM</strong> &nbsp;|&nbsp; 📍 <strong>Thalapperumanna</strong>
+          </p>
+        </div>
+        <div class="text-left sm:text-right bg-emerald-50 px-4 py-2.5 rounded-xl border border-emerald-200">
+          <div class="text-[11px] uppercase tracking-wider text-emerald-700 font-semibold">Pass Category</div>
+          <div class="text-base font-extrabold text-emerald-900 tracking-wide">COUNSELLOR</div>
+        </div>
+      </div>
+
+      <!-- Registration Form Card -->
+      <div id="formContainer" class="bg-white rounded-2xl shadow-md border border-emerald-100 p-6 max-w-xl mx-auto">
+        <h3 class="text-lg font-bold text-slate-800 mb-1 ml-text">പ്രതിനിധി രജിസ്ട്രേഷൻ ഫോം</h3>
+        <p class="text-xs text-slate-500 mb-5 ml-text">താഴെ നൽകിയ വിവരങ്ങൾ കൃത്യമായി പൂരിപ്പിച്ച് COUNSELLOR ബാഡ്ജ് നേടുക.</p>
+
+        <form id="registrationForm" class="space-y-4" novalidate>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1 ml-text">പൂർണ്ണമായ പേര് (Full Name) *</label>
+            <input type="text" id="fullName" required placeholder="പേര് ടൈപ്പ് ചെയ്യുക"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none text-sm" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1 ml-text">സെക്ടർ തിരഞ്ഞെടുക്കുക (Sector) *</label>
+            <select id="sector" required
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none text-sm ml-text">
+              <option value="">-- സെക്ടർ തിരഞ്ഞെടുക്കുക --</option>
+              <option value="മാനിപുരം (Manippuram)">മാനിപുരം (Manippuram)</option>
+              <option value="ആവിലോറ (Avilora)">ആവിലോറ (Avilora)</option>
+              <option value="വാവാട് (Vavad)">വാവാട് (Vavad)</option>
+              <option value="കരുവൻപൊയിൽ (Karuvanpoyil)">കരുവൻപൊയിൽ (Karuvanpoyil)</option>
+              <option value="കിഴക്കോത്ത് (Kizhakkoth)">കിഴക്കോത്ത് (Kizhakkoth)</option>
+              <option value="എളേറ്റിൽ (Elettil)">എളേറ്റിൽ (Elettil)</option>
+              <option value="കൊടുവള്ളി (Koduvally)">കൊടുവള്ളി (Koduvally)</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1 ml-text">വാട്സാപ്പ് / ഫോൺ നമ്പർ (10 അക്ക നമ്പർ) *</label>
+            <input type="tel" id="phone" maxlength="10" required placeholder="10 അക്ക നമ്പർ ടൈപ്പ് ചെയ്യുക"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none text-sm" />
+          </div>
+
+          <div id="formError" class="hidden bg-red-50 border border-red-200 text-red-700 text-xs px-3.5 py-2.5 rounded-xl ml-text"></div>
+
+          <button type="submit" id="submitBtn"
+            class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-3 rounded-xl shadow-md transition flex items-center justify-center gap-2 text-sm">
+            <span>രജിസ്റ്റർ ചെയ്ത് COUNSELLOR ബാഡ്ജ് നേടുക</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Generated Counsellor Badge Card -->
+      <div id="badgeSection" class="hidden max-w-md mx-auto space-y-4">
+        <div class="bg-emerald-100 border border-emerald-300 text-emerald-900 text-xs px-4 py-3 rounded-xl text-center ml-text font-semibold">
+          ✅ രജിസ്ട്രേഷൻ വിജയകരമായി പൂർത്തിയായി! താഴെ കാണുന്ന ബാഡ്ജ് ഡൗൺലോഡ് ചെയ്ത് സൂക്ഷിക്കുക.
+        </div>
+
+        <!-- Printable / Downloadable PNG Badge -->
+        <div id="counsellorBadge" class="relative bg-white rounded-3xl shadow-xl overflow-hidden border-2 border-emerald-700 mx-auto" style="width: 360px;">
+          <div class="ticket-cut-left"></div>
+          <div class="ticket-cut-right"></div>
+
+          <!-- Top Green Header -->
+          <div class="badge-gradient text-white px-6 pt-6 pb-5 text-center relative">
+            <div class="inline-block bg-white text-emerald-900 px-4 py-1 rounded-full shadow mb-2">
+              <span class="cooper-ssf text-2xl tracking-wider">SSF</span>
+            </div>
+            <div class="text-xs font-bold tracking-[0.2em] text-emerald-100 uppercase">Koduvally Division</div>
+            <h2 class="text-xl font-extrabold mt-1 ml-text tracking-wide">സ്റ്റുഡന്റ്സ് കൗൺസിൽ</h2>
+            <p class="text-[11px] text-emerald-100 mt-0.5">11 DEC 2026 • 5:00 PM • THALAPPERUMANNA</p>
+
+            <div class="mt-3 inline-block bg-white/15 backdrop-blur-sm border border-white/30 px-5 py-1 rounded-full">
+              <span class="text-xs font-extrabold tracking-[0.25em] text-white">COUNSELLOR</span>
+            </div>
+          </div>
+
+          <!-- White Body with Details & QR -->
+          <div class="bg-white px-6 py-5 text-center">
+            <div class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Delegate Name</div>
+            <div id="badgeName" class="text-lg font-extrabold text-slate-900 mt-0.5 break-words">---</div>
+
+            <div class="mt-2 inline-block bg-emerald-50 text-emerald-800 border border-emerald-200 px-3 py-1 rounded-lg text-xs font-bold ml-text" id="badgeSector">
+              ---
+            </div>
+
+            <div class="text-xs text-slate-500 mt-1.5 font-medium" id="badgePhone">---</div>
+
+            <!-- Dashed Divider -->
+            <div class="border-t-2 border-dashed border-emerald-200 my-4"></div>
+
+            <!-- QR Code Wrapper -->
+            <div class="flex flex-col items-center justify-center">
+              <div id="qrcodeBox" class="p-2.5 bg-white border-2 border-emerald-600 rounded-2xl shadow-sm"></div>
+              <div id="badgeId" class="mt-2 text-xs font-mono font-bold text-emerald-800 tracking-widest">SSF-KDV-0000</div>
+              <div class="text-[10px] text-slate-400 mt-0.5">Scan at Entry Counter for Attendance Approval</div>
+            </div>
+          </div>
+
+          <!-- Bottom Strip -->
+          <div class="bg-emerald-900 text-emerald-100 text-[10px] text-center py-2 font-medium tracking-wider">
+            STUDENTS CENTRE • KODUVALLY DIVISION
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-[360px] mx-auto">
+          <button type="button" onclick="downloadBadgePNG()"
+            class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-3 px-4 rounded-xl shadow transition text-xs flex items-center justify-center gap-2">
+            <span>⬇️ Download Badge (PNG)</span>
+          </button>
+
+          <a id="whatsappShareBtn" href="#" target="_blank" rel="noopener noreferrer"
+            class="bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold py-3 px-4 rounded-xl shadow transition text-xs flex items-center justify-center gap-2">
+            <span>📲 Send to WhatsApp</span>
+          </a>
+        </div>
+
+        <div class="text-center">
+          <button type="button" onclick="resetForNewRegistration()" class="text-xs text-emerald-700 underline font-semibold hover:text-emerald-900 ml-text">
+            + മറ്റൊരാളെ കൂടി രജിസ്റ്റർ ചെയ്യുക
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ==================== VIEW 2: ADMIN & SCANNER ==================== -->
+    <section id="adminView" class="hidden space-y-6">
+
+      <!-- Admin Login Box -->
+      <div id="adminLoginCard" class="bg-white rounded-2xl shadow-md border border-emerald-100 p-6 max-w-md mx-auto mt-6">
+        <div class="text-center mb-4">
+          <div class="inline-block bg-emerald-900 text-white px-3 py-1 rounded-lg mb-2">
+            <span class="cooper-ssf text-lg">SSF</span>
+          </div>
+          <h3 class="text-lg font-bold text-slate-800">Admin Portal Login</h3>
+          <p class="text-xs text-slate-500 ml-text">ഓർഗനൈസർമാർക്ക് മാത്രമുള്ള പ്രവേശനം</p>
+        </div>
+
+        <form id="adminLoginForm" class="space-y-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Admin Password</label>
+            <input type="password" id="adminPasswordInput" required
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 outline-none text-sm" />
+          </div>
+          <p id="adminLoginError" class="hidden text-xs text-red-600 font-medium">Invalid password. Please try again.</p>
+          <button type="submit" class="w-full bg-emerald-800 hover:bg-emerald-900 text-white font-bold py-2.5 rounded-xl text-sm transition">
+            Login to Dashboard
+          </button>
+        </form>
+      </div>
+
+      <!-- Admin Dashboard Content -->
+      <div id="adminDashboard" class="hidden space-y-6">
+
+        <!-- Top Controls & Export -->
+        <div class="bg-white rounded-2xl shadow-sm border border-emerald-100 p-4 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="text-base font-bold text-emerald-950">Counsellor Attendance & Live Report</h3>
+            <p class="text-xs text-slate-500" id="syncStatusText">Ready</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="syncFromGoogleSheet()" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 px-3 py-2 rounded-xl text-xs font-semibold transition">
+              🔄 Refresh Data
+            </button>
+            <button type="button" onclick="exportReportCSV()" class="bg-emerald-700 hover:bg-emerald-800 text-white px-3.5 py-2 rounded-xl text-xs font-bold shadow-sm transition">
+              📊 Export Report (CSV)
+            </button>
+            <button type="button" onclick="logoutAdmin()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-2 rounded-xl text-xs font-semibold transition">
+              Logout
+            </button>
+          </div>
+        </div>
+
+        <!-- Overall Summary Cards -->
+        <div class="grid grid-cols-3 gap-3 sm:gap-4">
+          <div class="bg-white p-4 rounded-2xl border border-emerald-100 shadow-sm text-center">
+            <div class="text-xs text-slate-500 font-medium">Total Registered</div>
+            <div id="statTotalReg" class="text-2xl sm:text-3xl font-extrabold text-slate-800 mt-1">0</div>
+          </div>
+          <div class="bg-white p-4 rounded-2xl border border-emerald-100 shadow-sm text-center">
+            <div class="text-xs text-emerald-700 font-semibold">Approved / Present</div>
+            <div id="statTotalPresent" class="text-2xl sm:text-3xl font-extrabold text-emerald-700 mt-1">0</div>
+          </div>
+          <div class="bg-white p-4 rounded-2xl border border-emerald-100 shadow-sm text-center">
+            <div class="text-xs text-amber-600 font-medium">Pending Entry</div>
+            <div id="statTotalPending" class="text-2xl sm:text-3xl font-extrabold text-amber-600 mt-1">0</div>
+          </div>
+        </div>
+
+        <!-- Sector-wise Live Count -->
+        <div class="bg-white rounded-2xl shadow-sm border border-emerald-100 p-5">
+          <h4 class="text-sm font-bold text-slate-800 mb-3 ml-text">സെക്ടർ തിരിച്ചുള്ള ലൈവ് കണക്ക് (Sector-wise Live Count)</h4>
+          <div id="sectorStatsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+        </div>
+
+        <!-- QR Scanner & Manual Approval Split -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+          <!-- QR Scanner Panel -->
+          <div class="bg-white rounded-2xl shadow-sm border border-emerald-100 p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <h4 class="text-sm font-bold text-slate-800">📷 QR Code Entry Scanner</h4>
+              <div class="flex gap-2">
+                <button type="button" id="startScanBtn" onclick="startQRScanner()" class="bg-emerald-700 hover:bg-emerald-800 text-white px-3 py-1.5 rounded-lg text-xs font-semibold">
+                  Start Camera
+                </button>
+                <button type="button" id="stopScanBtn" onclick="stopQRScanner()" class="hidden bg-red-600 hover:bg-red-700 text-white px-3 py-1.5 rounded-lg text-xs font-semibold">
+                  Stop
+                </button>
+              </div>
+            </div>
+
+            <div id="qrReader" class="w-full rounded-xl overflow-hidden bg-slate-900 min-h-[220px] flex items-center justify-center text-slate-400 text-xs">
+              Click "Start Camera" to scan Counsellor QR Badge
+            </div>
+
+            <div id="scanFeedback" class="hidden p-3 rounded-xl text-xs font-semibold"></div>
+          </div>
+
+          <!-- Manual Approval & Search List -->
+          <div class="bg-white rounded-2xl shadow-sm border border-emerald-100 p-5 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <h4 class="text-sm font-bold text-slate-800">✅ Manual Approval & Delegate List</h4>
+              <select id="filterSectorSelect" onchange="renderDelegatesTable()" class="text-xs border border-slate-300 rounded-lg px-2.5 py-1.5 bg-white">
+                <option value="ALL">All Sectors</option>
+                <option value="മാനിപുരം (Manippuram)">മാനിപുരം</option>
+                <option value="ആവിലോറ (Avilora)">ആവിലോറ</option>
+                <option value="വാവാട് (Vavad)">വാവാട്</option>
+                <option value="കരുവൻപൊയിൽ (Karuvanpoyil)">കരുവൻപൊയിൽ</option>
+                <option value="കിഴക്കോത്ത് (Kizhakkoth)">കിഴക്കോത്ത്</option>
+                <option value="എളേറ്റിൽ (Elettil)">എളേറ്റിൽ</option>
+                <option value="കൊടുവള്ളി (Koduvally)">കൊടുവള്ളി</option>
+              </select>
+            </div>
+
+            <input type="text" id="searchDelegateInput" oninput="renderDelegatesTable()"
+              placeholder="Search by Name, Phone, or ID..."
+              class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-emerald-500 outline-none" />
+
+            <div class="max-h-[340px] overflow-y-auto divide-y divide-slate-100 border border-slate-100 rounded-xl" id="delegatesListContainer"></div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="text-center text-xs text-slate-500 py-4 border-t border-emerald-100 bg-white mt-8">
+    <span class="cooper-ssf text-emerald-800">SSF</span> Koduvally Division • Students Council 2026
+  </footer>
+
+  <script>
+    // =========================================================================
+    // CONFIGURATION: GOOGLE APPS SCRIPT WEB APP URL
+    // =========================================================================
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzSgCT_Dx9u09nS5FuXcXsrnelApF4UzJmCmZsBidYsNInOGIIR_UWYMKF3_Go6JIhidQ/exec";
+
+    const SECTORS = [
+      "മാനിപുരം (Manippuram)",
+      "ആവിലോറ (Avilora)",
+      "വാവാട് (Vavad)",
+      "കരുവൻപൊയിൽ (Karuvanpoyil)",
+      "കിഴക്കോത്ത് (Kizhakkoth)",
+      "എളേറ്റിൽ (Elettil)",
+      "കൊടുവള്ളി (Koduvally)"
+    ];
+
+    const STORAGE_KEY = "ssf_kdv_council_2026_delegates";
+    let delegates = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    let html5QrCode = null;
+    let isScanning = false;
+
+    const fullNameEl = document.getElementById("fullName");
+    const phoneEl = document.getElementById("phone");
+
+    phoneEl.addEventListener("input", function () {
+      phoneEl.value = phoneEl.value.replace(/\D/g, "").slice(0, 10);
+    });
+
+    function switchView(view) {
+      const regView = document.getElementById("registerView");
+      const admView = document.getElementById("adminView");
+      const navReg = document.getElementById("navRegisterBtn");
+      const navAdm = document.getElementById("navAdminBtn");
+
+      if (view === "register") {
+        stopQRScanner();
+        regView.classList.remove("hidden");
+        admView.classList.add("hidden");
+        navReg.className = "px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-emerald-600 text-white shadow transition";
+        navAdm.className = "px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-emerald-800 hover:bg-emerald-700 text-emerald-100 transition";
+      } else {
+        regView.classList.add("hidden");
+        admView.classList.remove("hidden");
+        navAdm.className = "px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-emerald-600 text-white shadow transition";
+        navReg.className = "px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-emerald-800 hover:bg-emerald-700 text-emerald-100 transition";
+        if (sessionStorage.getItem("ssf_admin_auth") === "true") {
+          showAdminDashboard();
+        }
+      }
+    }
+
+    document.getElementById("registrationForm").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      const errBox = document.getElementById("formError");
+      errBox.classList.add("hidden");
+
+      const name1 = fullNameEl.value.trim();
+      const sector = document.getElementById("sector").value;
+      const phone1 = phoneEl.value.trim();
+
+      if (!name1) return showFormError("ദയവായി നിങ്ങളുടെ പേര് നൽകുക.");
+      if (!sector) return showFormError("ദയവായി നിങ്ങളുടെ സെക്ടർ തിരഞ്ഞെടുക്കുക.");
+      if (phone1.length !== 10) return showFormError("ദയവായി 10 അക്ക ഫോൺ നമ്പർ കൃത്യമായി നൽകുക.");
+
+      const existing = delegates.find(d => d.phone === phone1);
+      if (existing) {
+        renderBadge(existing);
+        return;
+      }
+
+      const submitBtn = document.getElementById("submitBtn");
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = "<span>രജിസ്റ്റർ ചെയ്യുന്നു...</span>";
+
+      const uniqueId = "SSF-KDV-" + Math.floor(1000 + Math.random() * 9000);
+      const newDelegate = {
+        id: uniqueId,
+        name: name1,
+        sector: sector,
+        phone: phone1,
+        status: "Registered",
+        registeredAt: new Date().toLocaleString("en-IN"),
+        approvedAt: ""
+      };
+
+      delegates.push(newDelegate);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(delegates));
+
+      if (GOOGLE_SCRIPT_URL) {
+        try {
+          await fetch(GOOGLE_SCRIPT_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ action: "register", ...newDelegate })
+          });
+        } catch (err) {
+          console.error("Sheet sync error:", err);
+        }
+      }
+
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = "<span>രജിസ്റ്റർ ചെയ്ത് COUNSELLOR ബാഡ്ജ് നേടുക</span>";
+      renderBadge(newDelegate);
+    });
+
+    function showFormError(msg) {
+      const errBox = document.getElementById("formError");
+      errBox.textContent = "⚠️ " + msg;
+      errBox.classList.remove("hidden");
+    }
+
+    function renderBadge(delegate) {
+      document.getElementById("formContainer").classList.add("hidden");
+      document.getElementById("badgeSection").classList.remove("hidden");
+
+      document.getElementById("badgeName").textContent = delegate.name;
+      document.getElementById("badgeSector").textContent = delegate.sector;
+      document.getElementById("badgePhone").textContent = "+91 " + delegate.phone;
+      document.getElementById("badgeId").textContent = delegate.id;
+
+      const qrContainer = document.getElementById("qrcodeBox");
+      qrContainer.innerHTML = "";
+      new QRCode(qrContainer, {
+        text: delegate.id,
+        width: 140,
+        height: 140,
+        colorDark: "#064e3b",
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.H
+      });
+
+      const waText =
+        `*SSF KODUVALLY DIVISION*%0A` +
+        `*സ്റ്റുഡന്റ്സ് കൗൺസിൽ 2026 - COUNSELLOR PASS*%0A%0A` +
+        `👤 *പേര്:* ${encodeURIComponent(delegate.name)}%0A` +
+        `📍 *സെക്ടർ:* ${encodeURIComponent(delegate.sector)}%0A` +
+        `🆔 *Pass ID:* ${delegate.id}%0A` +
+        `📅 *തിയതി:* 11 December 2026 (Friday, 5:00 PM)%0A` +
+        `🕌 *സ്ഥലം:* തലപ്പെരുമണ്ണ (Thalapperumanna)%0A%0A` +
+        `പരിപാടിയിൽ പങ്കെടുക്കാൻ എത്തുമ്പോൾ നിങ്ങളുടെ QR ബാഡ്ജ് കൗണ്ടറിൽ കാണിക്കുക.`;
+
+      document.getElementById("whatsappShareBtn").href = `https://wa.me/91${delegate.phone}?text=${waText}`;
+    }
+
+    function resetForNewRegistration() {
+      document.getElementById("registrationForm").reset();
+      document.getElementById("badgeSection").classList.add("hidden");
+      document.getElementById("formContainer").classList.remove("hidden");
+    }
+
+    function downloadBadgePNG() {
+      const badgeEl = document.getElementById("counsellorBadge");
+      const delegateName = document.getElementById("badgeName").textContent.trim().replace(/\s+/g, "_");
+      html2canvas(badgeEl, {
+        scale: 3,
+        useCORS: true,
+        backgroundColor: null
+      }).then(canvas => {
+        const link = document.createElement("a");
+        link.download = `SSF_Counsellor_Badge_${delegateName}.png`;
+        link.href = canvas.toDataURL("image/png");
+        link.click();
+      });
+    }
+
+    document.getElementById("adminLoginForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const pwd = document.getElementById("adminPasswordInput").value.trim();
+      const normalized = pwd.toLowerCase().replace(/\s+/g, "");
+      if (normalized === "ssf2026") {
+        sessionStorage.setItem("ssf_admin_auth", "true");
+        document.getElementById("adminLoginError").classList.add("hidden");
+        document.getElementById("adminPasswordInput").value = "";
+        showAdminDashboard();
+      } else {
+        document.getElementById("adminLoginError").classList.remove("hidden");
+      }
+    });
+
+    function logoutAdmin() {
+      stopQRScanner();
+      sessionStorage.removeItem("ssf_admin_auth");
+      document.getElementById("adminDashboard").classList.add("hidden");
+      document.getElementById("adminLoginCard").classList.remove("hidden");
+    }
+
+    function showAdminDashboard() {
+      document.getElementById("adminLoginCard").classList.add("hidden");
+      document.getElementById("adminDashboard").classList.remove("hidden");
+      if (GOOGLE_SCRIPT_URL) {
+        syncFromGoogleSheet();
+      } else {
+        document.getElementById("syncStatusText").textContent = "Local Browser Storage Active";
+        refreshAdminUI();
+      }
+    }
+
+    async function syncFromGoogleSheet() {
+      if (!GOOGLE_SCRIPT_URL) {
+        refreshAdminUI();
+        return;
+      }
+      const statusEl = document.getElementById("syncStatusText");
+      statusEl.textContent = "Syncing with Google Sheet...";
+      try {
+        const res = await fetch(GOOGLE_SCRIPT_URL + "?action=list");
+        const data = await res.json();
+        if (Array.isArray(data.delegates)) {
+          delegates = data.delegates;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(delegates));
+          statusEl.textContent = "Synced with Google Sheet • " + new Date().toLocaleTimeString();
+        }
+      } catch (err) {
+        statusEl.textContent = "Sync error (Showing cached data)";
+      }
+      refreshAdminUI();
+    }
+
+    function refreshAdminUI() {
+      const total = delegates.length;
+      const present = delegates.filter(d => d.status === "Present").length;
+      const pending = total - present;
+
+      document.getElementById("statTotalReg").textContent = total;
+      document.getElementById("statTotalPresent").textContent = present;
+      document.getElementById("statTotalPending").textContent = pending;
+
+      const sectorGrid = document.getElementById("sectorStatsGrid");
+      sectorGrid.innerHTML = "";
+      SECTORS.forEach(sec => {
+        const secList = delegates.filter(d => d.sector === sec);
+        const secPresent = secList.filter(d => d.status === "Present").length;
+        const pct = secList.length > 0 ? Math.round((secPresent / secList.length) * 100) : 0;
+
+        const card = document.createElement("div");
+        card.className = "border border-emerald-100 bg-emerald-50/50 rounded-xl p-3";
+        card.innerHTML = `
+          <div class="text-xs font-bold text-slate-800 ml-text truncate">${sec.split(" ")[0]}</div>
+          <div class="flex items-end justify-between mt-1.5">
+            <div>
+              <span class="text-lg font-extrabold text-emerald-700">${secPresent}</span>
+              <span class="text-xs text-slate-500">/ ${secList.length}</span>
+            </div>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-white text-emerald-800 border border-emerald-200">${pct}%</span>
+          </div>
+          <div class="w-full bg-emerald-100 h-1.5 rounded-full mt-2 overflow-hidden">
+            <div class="bg-emerald-600 h-full transition-all" style="width: ${pct}%"></div>
+          </div>
+        `;
+        sectorGrid.appendChild(card);
+      });
+
+      renderDelegatesTable();
+    }
+
+    function renderDelegatesTable() {
+      const container = document.getElementById("delegatesListContainer");
+      const query = document.getElementById("searchDelegateInput").value.trim().toLowerCase();
+      const sectorFilter = document.getElementById("filterSectorSelect").value;
+
+      const filtered = delegates.filter(d => {
+        const matchesSector = sectorFilter === "ALL" || d.sector === sectorFilter;
+        const matchesQuery = !query ||
+          d.name.toLowerCase().includes(query) ||
+          d.phone.includes(query) ||
+          d.id.toLowerCase().includes(query);
+        return matchesSector && matchesQuery;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="p-6 text-center text-xs text-slate-400">No counsellors found.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(d => {
+        const isPresent = d.status === "Present";
+        return `
+          <div class="p-3 flex items-center justify-between gap-2 hover:bg-slate-50">
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-slate-800 truncate">${escapeHtml(d.name)}</div>
+              <div class="text-[11px] text-slate-500 ml-text">${escapeHtml(d.sector.split(" ")[0])} • ${escapeHtml(d.phone)} • <span class="font-mono">${escapeHtml(d.id)}</span></div>
+            </div>
+            <div class="shrink-0">
+              ${isPresent
+                ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-[11px] font-bold">✓ Approved</span>`
+                : `<button type="button" onclick="approveDelegate('${escapeHtml(d.id)}')" class="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-[11px] font-bold shadow-sm transition">Approve</button>`
+              }
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function approveDelegate(id, fromScanner = false) {
+      const idx = delegates.findIndex(d => d.id.toUpperCase() === id.trim().toUpperCase());
+      const feedback = document.getElementById("scanFeedback");
+
+      if (idx === -1) {
+        if (fromScanner) {
+          feedback.className = "p-3 rounded-xl text-xs font-semibold bg-red-50 text-red-700 border border-red-200";
+          feedback.textContent = `❌ Invalid QR Code: "${id}" not found in registered list.`;
+          feedback.classList.remove("hidden");
+        }
+        return;
+      }
+
+      const delegate = delegates[idx];
+      if (delegate.status === "Present") {
+        if (fromScanner) {
+          feedback.className = "p-3 rounded-xl text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200";
+          feedback.textContent = `⚠️ Already Scanned & Approved: ${delegate.name} (${delegate.sector.split(" ")[0]})`;
+          feedback.classList.remove("hidden");
+        }
+        return;
+      }
+
+      delegate.status = "Present";
+      delegate.approvedAt = new Date().toLocaleString("en-IN");
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(delegates));
+
+      if (fromScanner) {
+        feedback.className = "p-3 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200";
+        feedback.textContent = `✅ Approved: ${delegate.name} — ${delegate.sector.split(" ")[0]} (${delegate.id})`;
+        feedback.classList.remove("hidden");
+      }
+
+      refreshAdminUI();
+
+      if (GOOGLE_SCRIPT_URL) {
+        try {
+          await fetch(GOOGLE_SCRIPT_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ action: "approve", id: delegate.id, approvedAt: delegate.approvedAt })
+          });
+        } catch (err) {
+          console.error("Approve sync error:", err);
+        }
+      }
+    }
+
+    function startQRScanner() {
+      if (isScanning) return;
+      const startBtn = document.getElementById("startScanBtn");
+      const stopBtn = document.getElementById("stopScanBtn");
+      html5QrCode = new Html5Qrcode("qrReader");
+
+      html5QrCode.start(
+        { facingMode: "environment" },
+        { fps: 10, qrbox: { width: 220, height: 220 } },
+        (decodedText) => {
+          approveDelegate(decodedText, true);
+        },
+        () => {}
+      ).then(() => {
+        isScanning = true;
+        startBtn.classList.add("hidden");
+        stopBtn.classList.remove("hidden");
+      }).catch(() => {
+        const feedback = document.getElementById("scanFeedback");
+        feedback.className = "p-3 rounded-xl text-xs font-semibold bg-red-50 text-red-700 border border-red-200";
+        feedback.textContent = "Camera access denied or unavailable on this device.";
+        feedback.classList.remove("hidden");
+      });
+    }
+
+    function stopQRScanner() {
+      if (html5QrCode && isScanning) {
+        html5QrCode.stop().then(() => {
+          html5QrCode.clear();
+          isScanning = false;
+          document.getElementById("startScanBtn").classList.remove("hidden");
+          document.getElementById("stopScanBtn").classList.add("hidden");
+        }).catch(() => {});
+      }
+    }
+
+    function exportReportCSV() {
+      let csv = "Pass ID,Name,Sector,Phone,Status,Registered Time,Approved Time\n";
+      delegates.forEach(d => {
+        csv += `"${d.id}","${d.name.replace(/"/g, '""')}","${d.sector}","${d.phone}","${d.status}","${d.registeredAt}","${d.approvedAt}"\n`;
+      });
+
+      csv += "\nSector Summary\nSector,Total Registered,Approved Present,Pending\n";
+      SECTORS.forEach(sec => {
+        const list = delegates.filter(d => d.sector === sec);
+        const pres = list.filter(d => d.status === "Present").length;
+        csv += `"${sec}",${list.length},${pres},${list.length - pres}\n`;
+      });
+
+      const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `SSF_Koduvally_Students_Council_Report_${new Date().toISOString().slice(0,10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+  </script>
+</body>
+</html>
